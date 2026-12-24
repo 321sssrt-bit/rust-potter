@@ -906,12 +906,132 @@
 
   window.addEventListener('hashchange', routeFromHash);
   window.addEventListener('keydown', e => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    if (currentTab !== 'state' || dialog.open) return;
     const tag = e.target && e.target.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable);
+    if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey && !dialog.open) {
+      e.preventDefault();
+      $('global-search').focus();
+      $('global-search').select();
+      return;
+    }
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (currentTab !== 'state' || dialog.open || typing) return;
+    if (e.target && e.target.closest && e.target.closest('#state-bar')) return;
     e.preventDefault();
     setChapter(chIdx + 1 + (e.key === 'ArrowRight' ? 1 : -1), true);
+  });
+
+  // ── 顶部全局搜索 ──
+  let gsItems = [];
+  let gsSel = 0;
+  function markText(text, q) {
+    const ql = q.toLowerCase();
+    const idx = text.toLowerCase().indexOf(ql);
+    if (idx < 0 || !ql) return esc(text);
+    return esc(text.slice(0, idx)) + '<mark>' + esc(text.slice(idx, idx + q.length)) + '</mark>' + esc(text.slice(idx + q.length));
+  }
+  function closeGs() {
+    $('gs-results').hidden = true;
+  }
+  function renderGsSelection() {
+    document.querySelectorAll('#gs-results .gs-item').forEach((el, i) => {
+      el.classList.toggle('active', i === gsSel);
+      if (i === gsSel) el.scrollIntoView({ block: 'nearest' });
+    });
+  }
+  function runGlobalSearch() {
+    const q = $('global-search').value.trim();
+    const box = $('gs-results');
+    $('gs-count').textContent = '';
+    gsItems = [];
+    gsSel = 0;
+    if (!q) { box.hidden = true; return; }
+    const ql = q.toLowerCase();
+
+    const chMatches = [];
+    CHAPTERS.forEach(ch => {
+      if (ch.title.toLowerCase().includes(ql) || ch.book_title.toLowerCase().includes(ql) || `${ch.book}.${ch.bc}` === ql || String(ch.number) === ql) {
+        chMatches.push({
+          kind: '章节',
+          loc: `局面 · ${ch.book}.${ch.bc} · 第 ${ch.number} 回`,
+          text: `${ch.book_title} — ${ch.title}`,
+          go() { closeGs(); routeToHash('#state/' + ch.number); },
+        });
+      }
+    });
+
+    let lineTotal = 0;
+    const lineItems = [];
+    outer: for (const f of FILES) {
+      const lines = getLines(f);
+      for (let i = 0; i < lines.length; i++) {
+        const raw = lines[i];
+        if (raw.toLowerCase().includes(ql)) {
+          lineTotal++;
+          if (lineItems.length < 60) {
+            const trimmed = raw.trim();
+            const ln = i + 1;
+            lineItems.push({
+              kind: '代码',
+              loc: `${f.path}:${ln}`,
+              text: trimmed.length > 160 ? trimmed.slice(0, 160) + '…' : trimmed,
+              go() { closeGs(); openFileLoc(f.path, ln); },
+            });
+          }
+          if (lineTotal >= 20000) break outer;
+        }
+      }
+    }
+    gsItems = chMatches.slice(0, 40).concat(lineItems);
+    $('gs-count').textContent = `${chMatches.length + lineTotal} 条`;
+    const head = `<div class="gs-head">${esc(lineTotal > lineItems.length ? `代码命中 ${lineTotal} 行，展示前 ${lineItems.length} 条` : `代码命中 ${lineTotal} 行`)}</div>`;
+    const bodyHtml = gsItems.length ? gsItems.map((it, idx) =>
+      `<button type="button" class="gs-item${idx === gsSel ? ' active' : ''}" data-gs="${idx}">
+        <span class="gs-kind">${it.kind}</span>
+        <div class="gs-body">
+          <div class="gs-loc">${esc(it.loc)}</div>
+          <div class="gs-line">${markText(it.text, q)}</div>
+        </div>
+      </button>`
+    ).join('') : '<div class="gs-head">没有找到匹配「' + esc(q) + '」的结果</div>';
+    box.innerHTML = head + bodyHtml;
+    box.hidden = false;
+  }
+
+  $('global-search').addEventListener('input', runGlobalSearch);
+  $('global-search').addEventListener('focus', () => { if ($('global-search').value.trim()) runGlobalSearch(); });
+  $('global-search').addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' && gsItems.length) {
+      e.preventDefault();
+      gsSel = (gsSel + 1) % gsItems.length;
+      renderGsSelection();
+    } else if (e.key === 'ArrowUp' && gsItems.length) {
+      e.preventDefault();
+      gsSel = (gsSel - 1 + gsItems.length) % gsItems.length;
+      renderGsSelection();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const it = gsItems[gsSel] || gsItems[0];
+      if (it) { it.go(); e.target.blur(); }
+    } else if (e.key === 'Escape') {
+      closeGs();
+      e.target.blur();
+    }
+  });
+  $('gs-clear').addEventListener('click', () => {
+    $('global-search').value = '';
+    runGlobalSearch();
+    $('global-search').focus();
+  });
+  $('gs-results').addEventListener('mousedown', e => { e.preventDefault(); });
+  $('gs-results').addEventListener('click', e => {
+    const btn = e.target.closest('[data-gs]');
+    if (!btn) return;
+    const it = gsItems[Number(btn.dataset.gs)];
+    if (it) it.go();
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.top-search-wrap')) closeGs();
   });
 
   // 初始化

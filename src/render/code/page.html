@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>harry-potter.rs · 源码与状态</title>
+<title>rust-potter.rs · 源码与状态</title>
 <style>/*__CODE_CSS__*/</style>
 </head>
 <body>
 <header class="topbar">
-  <a class="brand mono" href="#state/1" id="brand">harry-potter<span>.rs</span></a>
+  <a class="brand mono" href="#state/1" id="brand">rust-potter<span>.rs</span></a>
   <nav class="tabs" aria-label="视图">
     <button type="button" class="tab active" data-tab="state">局面 State</button>
     <button type="button" class="tab" data-tab="file">源码 src/</button>
@@ -25,27 +25,14 @@
 
 <main id="main">
   <section id="view-state" class="view">
-    <div class="state-bar panel">
-      <div class="stepper">
-        <button type="button" id="ch-prev" class="icon-btn" title="上一章（←）">‹</button>
-        <input type="range" id="ch-slider" min="1" max="199" value="1" step="1" aria-label="章节滑块">
-        <button type="button" id="ch-next" class="icon-btn" title="下一章（→）">›</button>
+    <div class="top-search-wrap">
+      <div class="top-search panel">
+        <span class="gs-icon mono" aria-hidden="true">⌕</span>
+        <input type="search" id="global-search" placeholder="搜索章节、人物、咒语、事件指令或源码…（按 / 聚焦，Enter 跳转）" autocomplete="off" aria-label="全局搜索">
+        <span id="gs-count" class="muted mono"></span>
+        <button type="button" id="gs-clear" class="ghost-btn" title="清空搜索">清空</button>
       </div>
-      <div class="book-jumps" id="book-jumps">
-        <button type="button" data-book="1" title="第一部">I</button>
-        <button type="button" data-book="2" title="第二部">II</button>
-        <button type="button" data-book="3" title="第三部">III</button>
-        <button type="button" data-book="4" title="第四部">IV</button>
-        <button type="button" data-book="5" title="第五部">V</button>
-        <button type="button" data-book="6" title="第六部">VI</button>
-        <button type="button" data-book="7" title="第七部">VII</button>
-      </div>
-      <div class="ch-meta">
-        <span id="ch-coord" class="mono"></span>
-        <strong id="ch-title"></strong>
-        <span id="ch-book-title" class="muted"></span>
-      </div>
-      <button type="button" id="open-ch-src" class="accent-btn">打开本章源码</button>
+      <div id="gs-results" class="gs-results" hidden></div>
     </div>
 
     <div class="panel struct-panel">
@@ -100,6 +87,29 @@
     </div>
   </section>
 </main>
+
+    <div class="state-bar panel" id="state-bar">
+      <div class="stepper">
+        <button type="button" id="ch-prev" class="icon-btn" title="上一章（←）">‹</button>
+        <input type="range" id="ch-slider" min="1" max="199" value="1" step="1" aria-label="章节滑块">
+        <button type="button" id="ch-next" class="icon-btn" title="下一章（→）">›</button>
+      </div>
+      <div class="book-jumps" id="book-jumps">
+        <button type="button" data-book="1" title="第一部">I</button>
+        <button type="button" data-book="2" title="第二部">II</button>
+        <button type="button" data-book="3" title="第三部">III</button>
+        <button type="button" data-book="4" title="第四部">IV</button>
+        <button type="button" data-book="5" title="第五部">V</button>
+        <button type="button" data-book="6" title="第六部">VI</button>
+        <button type="button" data-book="7" title="第七部">VII</button>
+      </div>
+      <div class="ch-meta">
+        <span id="ch-coord" class="mono"></span>
+        <strong id="ch-title"></strong>
+        <span id="ch-book-title" class="muted"></span>
+      </div>
+      <button type="button" id="open-ch-src" class="accent-btn">打开本章源码</button>
+    </div>
 
 <dialog id="trial-dialog" class="trial-dialog">
   <div class="dlg-h">

@@ -1,29 +1,64 @@
 # rust-potter
 
-用 Rust 重述《哈利·波特》的可执行叙事实验：将重新撰写的白话梗概与强类型剧情状态转移写在同一套 Rust 源码里，覆盖七部 199 章（含尾声）。
+用 Rust 重述《哈利·波特》全七部的可执行叙事与状态机实验。
 
-仓库**不包含**原书电子全文，不包含原书 EPUB，也不包含导出后的电子书成品；`src/book/` 内为重写的中文梗概与 Rust 剧情事件。
+将重新撰写的白话梗概与强类型剧情状态转移写在同一套 Rust 源码里：共 **199 章**（198 正章 + 第 7 部尾声）、**1,036 幕**、**2,550 条强校验事件**、约 **18.4 万字**新写中文梗概。零第三方依赖，完全离线编译、回放、查账与试演。
 
-## 声明
+> **非官方同人作品，仅供编程与可执行叙事学习交流，非商业用途。**
+> 本仓库不包含原书电子全文，也不包含任何原版 EPUB；`src/book/` 为重写的梗概与 Rust 剧情指令。原著著作权归 J. K. Rowling 及相应权利人所有。本仓库内容未采用 MIT 许可，作者保留所有权利。
 
-- **非官方同人作品，非商业用途，仅供编程与叙事结构学习交流。**
-- 原著著作权归 J. K. Rowling 及相应权利人所有。本项目与原作者、出版方无任何关联或授权关系。
-- 本仓库内容**未采用 MIT 许可**，作者保留所有权利。
+## 在线演示
 
-## 构建与测试
+- **纯代码与状态调试页**：https://rust-potter.monouma.com/
+  - 「局面 `State`」：拖动 1～199 章时间轴（底部悬浮翻页器），实时对照 `struct State` 每行字段在当章末的真实值与上章变化；顶部全局搜索框可检索章节、人物、咒语、事件与源码行。
+  - 「源码 `src/`」：35 份真实 `.rs` 源码浏览器（IDE 式行号与语法高亮、折叠正文只看指令、行内一键试演）。
+  - 「规则 `Event`」：事件变体与核心魔法规则的真实源码及全书命中位置索引。
+- **离线 HTML 阅读器**：https://rust-potter.monouma.com/harry-potter.html （内嵌全书 2,550 条指令的删指令试演台）
 
-使用 Rust 1.85 及以上版本，零第三方依赖，支持完全离线构建：
+## 快速开始
+
+Rust 1.85+（`edition = "2024"`），无外部依赖：
 
 ```sh
 cargo test --offline --release
 cargo run --offline --release -- verify
+cargo run --offline --release -- trace 6.27
+cargo run --offline --release -- person 哈利
+cargo run --offline --release -- horcrux
+cargo run --offline --release -- houses
 ```
 
-## 本地导出（自行生成到本地目录）
+## 删一条指令，看剧情在哪里断掉（`omit` 试演）
+
+`omit` 在独立内存状态里跳过指定事件，从最近存档点重放后文，不修改源码。下面坐标与结果均在当前代码上实测：
+
+```sh
+cargo run --offline --release -- omit <坐标>
+```
+
+| 试演坐标（部.章.幕.指令） | 删去的指令 | 实测结果 |
+| --- | --- | --- |
+| `1.17.5.4` | 终宴纳威为格兰芬多 +10 分 | 后续执行 0 条即冲突：`颁学院杯(格兰芬多)` 因 472 分未严格高于其余学院被拒 |
+| `2.17.5.4` | 蛇怪毒牙销毁日记魂器 | 继续执行 2,083 条后停在第 7 部 `终局对决`（魂器未全毁） |
+| `3.21.1.3` | 赫敏拨动时间转换器 | 后续执行 8 条后冲突：`闭合时间环` 发现当前不在回溯中 |
+| `6.27.2.3` | 天文塔老魔杖效忠易主 | 继续执行 342 条后冲突：后续老魔杖易主报效忠主人不是德拉科 |
+| `7.36.3.2` | 纳威毁纳吉尼魂器 | 后续执行 7 条后冲突：`终局对决` 报七大魂器尚未全毁 |
+
+## 导出本地文件
 
 ```sh
 mkdir -p dist
-cargo run --offline --release --quiet -- code > dist/index.html        # 纯代码与状态展示页
-cargo run --offline --release --quiet -- html > dist/reader.html       # 阅读器与试演台
-cargo run --offline --release --quiet -- epub > dist/rust-potter.epub  # 本地电子书
+cargo run --offline --release --quiet -- code dist/index.html          # 纯代码与状态调试页
+cargo run --offline --release --quiet -- html dist/reader.html         # 带网页试演台的阅读器
+cargo run --offline --release --quiet -- epub dist/rust-potter.epub    # EPUB 3 电子书（纯标准库写 ZIP）
+cargo run --offline --release --quiet -- read all > dist/rust-potter.txt
 ```
+
+## 核心机制
+
+- **编译期咒语表**：`const fn assert_spells(BOOK)` 在编译时遍历全书拒绝重复学习与未学先用；人物、咒语、器物、魂器均为独立枚举。
+- **魂器与终局绑定**：`毁魂` 校验唯一性与销毁手段（宝剑与毒牙须当前持有对应器物，疤中魂片只能由索命咒毁去）；七魂未全毁不可进入终局。
+- **老魔杖物理持有与效忠分离**：持有人与效忠主人分账记录，终局核验老魔杖在谁手里、真正效忠谁。
+- **复方汤剂易容**：仅改面貌不改本尊身份、咒语与持物，合卷须全员药效消退。
+- **学院杯与魁地奇账本**：颁学院杯要求严格领先；魁地奇按总比分判胜负（允许抓到金色飞贼仍输球）。
+- **时间转换器闭环与 531 条伏笔**：回溯须闭合，531 条 `起因`/`了结` 全收束，终局 `State::finish()` 统一核验七学年、七魂器、器物归属与人物状态。

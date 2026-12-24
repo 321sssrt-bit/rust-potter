@@ -5,6 +5,8 @@ edition = "2024"
 rust-version = "1.85"
 description = "用 Rust 重写《哈利·波特》：全七部可执行中文长篇，叙述与强类型剧情指令同书"
 publish = false
+repository = "https://github.com/321sssrt-bit/rust-potter"
+homepage = "https://rust-potter.monouma.com/"
 default-run = "harry-potter"
 
 [lib]

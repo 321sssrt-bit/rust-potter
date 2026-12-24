@@ -1,0 +1,76 @@
+<div class="top">
+  <div class="bar">
+    <a href="#c1" class="brand" aria-label="哈利·波特，回到第一章">
+      <svg class="bolt-mark" viewBox="0 0 24 28" aria-hidden="true"><path d="M14 1 3 15h8l-3 12 13-16h-8z"/></svg>
+      哈利·波特
+    </a>
+    <nav aria-label="阅读工具">
+      <button type="button" data-view="toc" title="七部目录" aria-label="七部目录">
+        <svg viewBox="0 0 24 24"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></svg><span>目录</span>
+      </button>
+      <button type="button" data-view="horcrux" title="故事簿" aria-label="故事簿">
+        <svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1V20"/></svg><span>故事簿</span>
+      </button>
+      <span class="jump-wrap">
+        <select id="jump" aria-label="跳章"><!--JUMP_OPTIONS--></select>
+      </span>
+      <button type="button" id="rust" aria-pressed="false" title="Rust 对照" aria-label="Rust 对照">
+        <svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span>Rust</span>
+      </button>
+      <button type="button" id="code-only" aria-pressed="false" title="只看指令" aria-label="只看指令">
+        <svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span>只看指令</span>
+      </button>
+      <button type="button" id="rehearse" title="网页试演台" aria-label="网页试演台">
+        <svg viewBox="0 0 24 24"><path d="M5 19v-6a5 5 0 0 1 5-5h9m-4-4 4 4-4 4M5 13a5 5 0 0 0 5 5h8"/></svg><span>试演</span>
+      </button>
+      <button type="button" data-view="search" title="全文搜索（/）" aria-label="全文搜索">
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span>
+      </button>
+      <button type="button" id="appearance" title="字号与字体" aria-label="字号与字体">Aa</button>
+      <button type="button" id="night" aria-pressed="false" title="夜读" aria-label="夜读">
+        <svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+      </button>
+    </nav>
+  </div>
+  <div id="progress"></div>
+</div>
+<dialog id="options" aria-label="阅读设置">
+  <form method="dialog">
+    <h2>阅读设置</h2>
+    <button type="button" class="close" data-close="options" aria-label="关闭设置">×</button>
+    <div class="choices">
+      <button type="button" data-skin="day" aria-pressed="true">纸感</button>
+      <button type="button" data-skin="dusk" aria-pressed="false">暮色</button>
+      <button type="button" data-skin="night" aria-pressed="false">夜读</button>
+    </div>
+    <label>字号 <input type="range" id="font" min="16" max="30" step="1" value="20"><output for="font">20</output></label>
+    <label>字体 <select id="typeface"><option value="song">宋体</option><option value="hei">黑体</option><option value="kai">楷体</option></select></label>
+  </form>
+</dialog>
+<dialog id="lab" aria-labelledby="lab-title">
+  <header>
+    <button type="button" class="close" data-close="lab" aria-label="关闭试演">×</button>
+    <h2 id="lab-title">试演</h2>
+    <div class="preset-list" aria-label="经典名场面试演"><!--PRESETS--></div>
+  </header>
+  <div class="experiment">
+    <a class="origin" href="#c1"></a>
+    <div class="variants" aria-label="选择改动方式"></div>
+    <div class="revision"></div>
+    <div class="flow" aria-live="polite">
+      <div><small>改前状态</small><strong></strong><span></span></div>
+      <i aria-hidden="true">→</i>
+      <div><small>改后状态</small><strong></strong><span></span></div>
+      <i aria-hidden="true">→</i>
+      <div><small>试演结果</small><strong></strong><span></span></div>
+    </div>
+    <div class="verdict">
+      <strong class="v-head"></strong>
+      <div class="v-stop"></div>
+      <div class="v-code"><code></code></div>
+      <div class="v-why"></div>
+      <div class="v-follow"></div>
+      <a class="jump" href="#c1">跳到冲突那一幕</a>
+    </div>
+  </div>
+</dialog>

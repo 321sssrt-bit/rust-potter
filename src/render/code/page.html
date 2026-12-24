@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>harry-potter.rs · 源码与状态</title>
+<style>/*__CODE_CSS__*/</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand mono" href="#state/1" id="brand">harry-potter<span>.rs</span></a>
+  <nav class="tabs" aria-label="视图">
+    <button type="button" class="tab active" data-tab="state">局面 State</button>
+    <button type="button" class="tab" data-tab="file">源码 src/</button>
+    <button type="button" class="tab" data-tab="rule">规则 Event</button>
+  </nav>
+  <div class="top-right">
+    <a class="ext-link mono" href="harry-potter.html">阅读器</a>
+    <a class="ext-link mono" href="harry-potter.epub">EPUB</a>
+    <a class="ext-link mono" href="harry-potter.txt">TXT</a>
+    <button type="button" id="theme-toggle" class="ghost-btn" title="切换深色 IDE / 浅色纸感主题">浅色</button>
+  </div>
+</header>
+
+<main id="main">
+  <section id="view-state" class="view">
+    <div class="state-bar panel">
+      <div class="stepper">
+        <button type="button" id="ch-prev" class="icon-btn" title="上一章（←）">‹</button>
+        <input type="range" id="ch-slider" min="1" max="199" value="1" step="1" aria-label="章节滑块">
+        <button type="button" id="ch-next" class="icon-btn" title="下一章（→）">›</button>
+      </div>
+      <div class="book-jumps" id="book-jumps">
+        <button type="button" data-book="1" title="第一部">I</button>
+        <button type="button" data-book="2" title="第二部">II</button>
+        <button type="button" data-book="3" title="第三部">III</button>
+        <button type="button" data-book="4" title="第四部">IV</button>
+        <button type="button" data-book="5" title="第五部">V</button>
+        <button type="button" data-book="6" title="第六部">VI</button>
+        <button type="button" data-book="7" title="第七部">VII</button>
+      </div>
+      <div class="ch-meta">
+        <span id="ch-coord" class="mono"></span>
+        <strong id="ch-title"></strong>
+        <span id="ch-book-title" class="muted"></span>
+      </div>
+      <button type="button" id="open-ch-src" class="accent-btn">打开本章源码</button>
+    </div>
+
+    <div class="panel struct-panel">
+      <div class="panel-h mono">
+        <span id="state-snip-loc">src/journey.rs</span>
+        <span class="legend"><i class="delta-dot"></i>Δ 上章变化</span>
+      </div>
+      <div id="state-struct" class="code-scroll"></div>
+      <div id="state-detail" class="state-detail" hidden></div>
+    </div>
+
+    <div class="panel events-panel">
+      <div class="panel-h mono">
+        <span id="ch-events-loc">本章事件流</span>
+        <span id="ev-count" class="muted"></span>
+      </div>
+      <div id="ch-events"></div>
+    </div>
+  </section>
+
+  <section id="view-file" class="view" hidden>
+    <div class="file-layout">
+      <aside class="sidebar panel">
+        <div class="side-inputs">
+          <input type="search" id="file-filter" placeholder="筛选文件…" autocomplete="off">
+          <input type="search" id="src-search" placeholder="全局源码搜索…" autocomplete="off">
+        </div>
+        <div id="file-tree" class="file-tree"></div>
+        <div id="search-results" class="search-results" hidden></div>
+      </aside>
+      <div class="code-workspace panel">
+        <div class="panel-h file-bar">
+          <div id="crumb" class="crumb mono"></div>
+          <div class="file-tools">
+            <label id="fold-wrap" class="fold-label" title="把每幕正文折叠为注释，只留 Rust 代码">
+              <input type="checkbox" id="fold-toggle" checked>折叠正文
+            </label>
+            <input type="number" id="line-jump" min="1" placeholder="行号" title="输入行号后回车跳转">
+          </div>
+        </div>
+        <div id="file-code" class="code-scroll file-code-scroll">
+          <div id="file-code-inner" class="code-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-rule" class="view" hidden>
+    <div class="rule-layout">
+      <aside id="rule-nav" class="sidebar panel rule-nav"></aside>
+      <div id="rule-detail" class="rule-detail panel"></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="trial-dialog" class="trial-dialog">
+  <div class="dlg-h">
+    <span id="trial-title" class="mono"></span>
+    <button type="button" id="trial-close" class="icon-btn" title="关闭">×</button>
+  </div>
+  <div id="trial-body" class="dlg-body"></div>
+</dialog>
+
+<script id="hp-code-data" type="application/json">/*__CODE_DATA__*/</script>
+<script>/*__CODE_JS__*/</script>
+</body>
+</html>

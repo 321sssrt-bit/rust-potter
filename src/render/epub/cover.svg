@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" width="800" height="1200" xml:lang="zh-Hans">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1b2e"/>
+      <stop offset="62%" stop-color="#1d3452"/>
+      <stop offset="100%" stop-color="#3c4f6b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="52%">
+      <stop offset="0%" stop-color="#f3d78c" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#f3d78c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1200" fill="url(#sky)"/>
+  <rect x="28" y="28" width="744" height="1144" fill="none" stroke="#d8bd72" stroke-width="2"/>
+  <rect x="40" y="40" width="720" height="1120" fill="none" stroke="#d8bd72" stroke-opacity="0.45" stroke-width="1"/>
+  <circle cx="400" cy="470" r="320" fill="url(#glow)"/>
+  <circle cx="628" cy="196" r="54" fill="#f2e4b8" opacity="0.92"/>
+  <circle cx="650" cy="180" r="50" fill="#142640"/>
+  <g fill="#f2e4b8">
+    <circle cx="108" cy="128" r="2.2"/><circle cx="176" cy="202" r="1.8"/><circle cx="248" cy="116" r="2.4"/>
+    <circle cx="312" cy="176" r="1.6"/><circle cx="466" cy="118" r="2.1"/><circle cx="534" cy="162" r="2.8"/>
+    <circle cx="702" cy="108" r="1.9"/><circle cx="718" cy="282" r="2.2"/><circle cx="92" cy="316" r="2.4"/>
+    <circle cx="150" cy="398" r="1.7"/><circle cx="676" cy="388" r="1.8"/><circle cx="286" cy="246" r="1.9"/>
+    <circle cx="490" cy="224" r="1.6"/><circle cx="122" cy="230" r="1.5"/><circle cx="592" cy="112" r="1.7"/>
+    <circle cx="356" cy="108" r="1.8"/><circle cx="438" cy="174" r="1.5"/><circle cx="228" cy="176" r="1.6"/>
+  </g>
+  <g transform="translate(624 344)">
+    <ellipse cx="0" cy="0" rx="15" ry="12" fill="#e8c46a" stroke="#b98f32" stroke-width="2"/>
+    <path d="M-10 -2 C-34 -26 -58 -24 -66 -10 C-48 -6 -28 -2 -10 2 Z" fill="#f5e5b8" opacity="0.9"/>
+    <path d="M10 -2 C34 -26 58 -24 66 -10 C48 -6 28 -2 10 2 Z" fill="#f5e5b8" opacity="0.9"/>
+    <path d="M-8 -5 L8 5 M-8 5 L8 -5" stroke="#b98f32" stroke-width="1.5"/>
+  </g>
+  <g fill="#0b1524" stroke="#0b1524" stroke-linejoin="round">
+    <path d="M60 930 L120 850 L168 868 L214 790 L258 820 L300 742 L344 790 L392 704 L438 770 L486 718 L532 788 L584 748 L632 828 L690 812 L740 890 L740 1080 L60 1080 Z" opacity="0.72"/>
+    <rect x="190" y="770" width="420" height="220"/>
+    <rect x="236" y="650" width="62" height="340"/>
+    <polygon points="226,650 267,548 308,650"/>
+    <rect x="340" y="590" width="88" height="400"/>
+    <polygon points="328,590 384,456 440,590"/>
+    <rect x="492" y="682" width="56" height="308"/>
+    <polygon points="482,682 520,588 558,682"/>
+    <rect x="150" y="836" width="46" height="154"/>
+    <polygon points="142,836 173,766 204,836"/>
+    <rect x="582" y="820" width="52" height="170"/>
+    <polygon points="574,820 608,740 642,820"/>
+    <path d="M348 990 L348 930 Q384 888 420 930 L420 990 Z" fill="#1d3452"/>
+    <rect x="360" y="618" width="10" height="26" fill="#e8c46a" opacity="0.85"/>
+    <rect x="396" y="618" width="10" height="26" fill="#e8c46a" opacity="0.85"/>
+    <rect x="256" y="686" width="8" height="22" fill="#e8c46a" opacity="0.75"/>
+    <rect x="514" y="716" width="8" height="22" fill="#e8c46a" opacity="0.75"/>
+    <rect x="160" y="866" width="7" height="18" fill="#e8c46a" opacity="0.7"/>
+    <rect x="602" y="850" width="7" height="18" fill="#e8c46a" opacity="0.7"/>
+  </g>
+  <path d="M404 318 L354 412 L398 412 L364 504 L462 384 L412 384 L444 318 Z" fill="#e8c46a" stroke="#f8e7b0" stroke-width="3" stroke-linejoin="round"/>
+  <g text-anchor="middle" font-family="Songti SC, STSong, Noto Serif CJK SC, SimSun, serif">
+    <text x="400" y="136" fill="#e8c46a" font-size="24" letter-spacing="10">全七部 · 199 章</text>
+    <text x="400" y="236" fill="#faf6ea" font-size="76" font-weight="bold" letter-spacing="10">哈利·波特</text>
+    <text x="400" y="302" fill="#d8bd72" font-size="28" letter-spacing="6">Rust 可执行长篇</text>
+    <text x="400" y="1054" fill="#f3ead2" font-size="26" letter-spacing="4">七部全卷 · 事件重放 · 因果试演</text>
+    <text x="400" y="1108" fill="#d8bd72" font-size="19" letter-spacing="5">199 CHAPTERS · 2550 EVENTS</text>
+  </g>
+</svg>

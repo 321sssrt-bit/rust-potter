@@ -1,0 +1,23 @@
+body { margin: 4%; font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif; line-height: 1.9; color: #1f2a33; }
+p { margin: .65em 0; text-align: justify; text-indent: 2em; orphans: 2; widows: 2; line-break: strict; }
+h1, h2, h3 { page-break-after: avoid; break-after: avoid; line-height: 1.45; }
+header { margin: 1.6em 0 1.8em; text-align: center; padding-bottom: 1.1em; border-bottom: 1px solid #b9ad96; }
+header h1 { margin: .35em 0; font-size: 1.6em; letter-spacing: .04em; }
+header p { margin: .25em 0; text-align: center; text-indent: 0; }
+.volume { color: #8c2f28; font-size: .85em; letter-spacing: .1em; }
+.number, h2 span { color: #8c2f28; font-size: .9em; letter-spacing: .06em; }
+h2 { font-size: 1.12em; margin: 1.6em 0 .5em; color: #285448; }
+a { text-decoration: none; color: #285448; }
+ol { list-style-type: none; padding: 0; margin: 0; }
+nav ol ol { padding: .35em 0 .5em 1.1em; }
+li { margin: .32em 0; line-height: 1.6; }
+nav small, .entry small, small { display: block; font-size: .85em; color: #5b625d; }
+.entry { margin: .75em 0; page-break-inside: avoid; }
+.entry a { display: block; margin: .2em 0; }
+.index h1 { font-size: 1.45em; color: #8c2f28; }
+.index h2 { font-size: 1.25em; margin-top: 1.8em; }
+.index h3 { font-size: 1.08em; margin: 1.1em 0 .3em; }
+.note-line { text-indent: 0; text-align: left; font-size: .9em; }
+.cover { margin: 0; padding: 0; text-align: center; }
+.cover p { text-indent: 0; margin: 0; }
+.cover img { width: 100%; max-width: 100%; height: auto; }
